@@ -1,0 +1,14 @@
+# Datos de cursos, docentes y estudiantes
+base/
+Datos.json
+*.xlsx
+evidencias/
+# Imagen institucional
+documentos/recursos/
+# Claves
+.env
+# Python
+python/
+__pycache__/
+*.pyc
+.venv/

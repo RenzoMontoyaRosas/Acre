@@ -1,0 +1,553 @@
+/* ABET · EPIS UCSM — estilos de la interfaz (solo presentación).
+   Pantalla completa: barra granate + pestañas tipo carpeta; el panel activo ocupa el resto del alto.
+   En Sílabo ABET y Mejoras el documento (Word editable) llena todo el panel y la hoja sigue blanca
+   como papel en los dos temas.
+
+   Índice:  1. tipografía   2. tokens (claro / oscuro)   3. base   4. barra superior
+            5. pestañas     6. controles   7. documento a pantalla completa   8. cajón de Mejoras
+            9. Sílabo UCSM y referencias   10. mensajes   11. responsive */
+
+/* ============================================================ 1. tipografía (local, sin internet) */
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fuentes/libre-franklin-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+                 U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fuentes/libre-franklin-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+                 U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ============================================================ 2. tokens */
+:root {
+  color-scheme: light;
+  --fuente: 'Libre Franklin', 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* granate institucional (la paleta de siempre) */
+  --granate: #7a1f2b;
+  --granate-hover: #661a24;
+  --granate-activo: #55151e;
+  --granate-tinte: #f6ebed;
+  --granate-borde: #dbb7bc;
+  --acento: #7a1f2b;          /* texto e indicadores en granate */
+
+  --fondo: #f4f5f7;
+  --superficie: #ffffff;
+  --superficie-2: #f8f9fa;
+  --superficie-hover: #eff0f2;
+  --mesa: #e5e5e5;            /* alrededor de la hoja */
+  --lado: #525659;            /* columna de ayuda (PDF) */
+  --linea: #dfe1e5;
+  --linea-fuerte: #c8cbd1;
+
+  --texto: #1c1e21;
+  --texto-2: #50555c;
+  --texto-3: #686e76;
+
+  --ok: #1e6b3a;      --ok-fondo: #e7f4eb;     --ok-linea: #b6dcc2;
+  --aviso: #874a00;   --aviso-fondo: #fff4d9;  --aviso-linea: #efd08c;
+  --error: #8c1d18;   --error-fondo: #fcebe9;  --error-linea: #f0b8b2;
+  --ia-fondo: #fff1e0; --ia-linea: #f2c18d;
+  --sucio: #b45309;
+  --foco: #7a1f2b;
+
+  --sombra-1: 0 1px 2px rgba(20, 22, 26, .06), 0 1px 1px rgba(20, 22, 26, .04);
+  --sombra-2: 0 10px 28px rgba(20, 22, 26, .14), 0 2px 6px rgba(20, 22, 26, .07);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350555c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --chev-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  --radio: 6px;
+  --radio-g: 9px;
+  --alto-control: 30px;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --granate-hover: #8b2533;
+  --granate-activo: #9b2b3a;
+  --granate-tinte: rgba(205, 96, 112, .15);
+  --granate-borde: rgba(220, 128, 141, .45);
+  --acento: #e6a3ac;
+
+  --fondo: #151618;
+  --superficie: #1d1f22;
+  --superficie-2: #232529;
+  --superficie-hover: #2b2e32;
+  --mesa: #2a2c30;
+  --lado: #3a3d41;
+  --linea: #313439;
+  --linea-fuerte: #454950;
+
+  --texto: #e7e8ea;
+  --texto-2: #b4b8be;
+  --texto-3: #9a9fa7;
+
+  --ok: #86d3a0;      --ok-fondo: rgba(58, 170, 100, .14);  --ok-linea: rgba(134, 211, 160, .32);
+  --aviso: #f0c46f;   --aviso-fondo: rgba(214, 150, 30, .14); --aviso-linea: rgba(240, 196, 111, .32);
+  --error: #f3a59d;   --error-fondo: rgba(222, 74, 62, .15);  --error-linea: rgba(243, 165, 157, .34);
+  --ia-fondo: rgba(240, 160, 80, .11); --ia-linea: rgba(240, 176, 112, .38);
+  --sucio: #f0b35c;
+  --foco: #e6a3ac;
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --sombra-2: 0 12px 32px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .3);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b8be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ============================================================ 3. base */
+html, body { height: 100%; }
+body {
+  font-family: var(--fuente); font-size: 14px; line-height: 1.45; margin: 0;
+  background: var(--fondo); color: var(--texto);
+  display: flex; flex-direction: column; overflow: hidden;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  font-feature-settings: "tnum" 1;          /* cifras alineadas en horas, créditos y tablas */
+}
+::selection { background: var(--granate-tinte); color: var(--texto); }
+:root[data-tema="oscuro"] ::selection { background: rgba(205, 96, 112, .38); }
+* { scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; }
+a { color: var(--acento); text-underline-offset: 2px; }
+code { font-family: var(--mono); font-size: .92em; background: var(--superficie-hover); padding: 0 4px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+       stroke-linecap: round; stroke-linejoin: round; }
+
+/* ============================================================ 4. barra superior (granate) */
+header {
+  flex: none; background: var(--granate); color: #fff;
+  padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box;
+}
+:root[data-tema="oscuro"] header { box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35); }
+header h1 { margin: 0 14px 0 0; display: flex; align-items: baseline; gap: 9px; white-space: nowrap; line-height: 1; }
+header h1 .marca { font-size: 17px; font-weight: 750; letter-spacing: .01em; }
+header h1 .sub { font-size: 13px; font-weight: 450; color: rgba(255, 255, 255, .78);
+                 padding-left: 9px; border-left: 1px solid rgba(255, 255, 255, .32); }
+header label { font-size: 12.5px; color: rgba(255, 255, 255, .8); }
+header select { min-width: 0; width: min(560px, 60vw); border-color: transparent; }
+header select:disabled { opacity: 1; color: rgba(255, 255, 255, .7); background-color: rgba(0, 0, 0, .16);
+                        border-color: rgba(255, 255, 255, .22); background-image: var(--chev-claro); }
+header #selAnio { width: auto; min-width: 92px; }
+header select#selSeccion { width: min(440px, 34vw); }
+.grupo-docente:not([hidden]) { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; }
+header select#selDocente { width: min(280px, 20vw); }
+header :focus-visible { outline-color: #fff; }
+header button.icono { color: rgba(255, 255, 255, .88); }
+header button.icono:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+header .empuje { flex: 1 1 0; }
+
+/* Impar / Par: control segmentado; el elegido queda en blanco */
+.semestres { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(0, 0, 0, .18);
+             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.semestres button { background: transparent; color: #fff; border: 0; height: 26px; padding: 0 14px; border-radius: 6px;
+                    font-weight: 500; }
+.semestres button:hover:not(:disabled):not(.activo) { background: rgba(255, 255, 255, .12); }
+.semestres button.activo { background: #fff; color: var(--granate); font-weight: 650; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.semestres button:disabled { background: transparent; color: rgba(255, 255, 255, .45); cursor: not-allowed; opacity: 1; }
+
+/* botón de tema: luna en claro, sol en oscuro */
+#btnTema .sol { display: none; }
+:root[data-tema="oscuro"] #btnTema .sol { display: block; }
+:root[data-tema="oscuro"] #btnTema .luna { display: none; }
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 14px 14px; }
+
+/* ============================================================ 5. pestañas tipo carpeta
+   Tres grupos: el PDF de origen | los dos documentos que se editan | formatos que solo se ven. */
+.tabs { flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 0 10px; position: relative; z-index: 1;
+        overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; display: inline-flex; align-items: baseline; gap: 6px;
+  background: transparent; color: var(--texto-2); border: 1px solid transparent; border-bottom: 0;
+  border-radius: 8px 8px 0 0; padding: 8px 13px 9px; font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  margin-bottom: -1px;
+}
+.tabs button:hover:not(.activo) { color: var(--texto); background: var(--superficie-hover); }
+.tabs button.activo {
+  background: var(--superficie); color: var(--texto); font-weight: 650;
+  border-color: var(--linea); box-shadow: inset 0 2px 0 var(--granate);
+}
+:root[data-tema="oscuro"] .tabs button.activo { box-shadow: inset 0 2px 0 var(--acento); }
+.tabs button:focus-visible { outline-offset: -2px; }
+.tabs .grupo { flex: none; width: 1px; height: 18px; margin: 0 6px 9px; background: var(--linea-fuerte); }
+
+.panel { flex: 1; min-height: 0; overflow: auto; background: var(--superficie); border: 1px solid var(--linea);
+         border-radius: var(--radio-g); padding: 20px 22px; display: none; box-shadow: var(--sombra-1); }
+.panel.activo { display: block; }
+
+/* ============================================================ 6. controles */
+select, input, textarea, button { font: inherit; }
+select, input[type=text], input[type=number], input[type=date], textarea {
+  background-color: var(--superficie); color: var(--texto);
+  border: 1px solid var(--linea-fuerte); border-radius: var(--radio); padding: 5px 9px;
+}
+select, input[type=text], input[type=number], input[type=date] { height: var(--alto-control); box-sizing: border-box; }
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 28px; cursor: pointer;
+  background-image: var(--chev); background-repeat: no-repeat; background-position: right 8px center; background-size: 14px;
+  text-overflow: ellipsis;
+}
+select:disabled { cursor: not-allowed; color: var(--texto-3); }
+select option { background: var(--superficie); color: var(--texto); }
+select:hover:not(:disabled), input[type=text]:hover, input[type=number]:hover, textarea:hover { border-color: var(--texto-3); }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
+::placeholder { color: var(--texto-3); opacity: 1; }
+textarea { width: 100%; box-sizing: border-box; line-height: 1.45; resize: vertical;
+           field-sizing: content; min-height: 4.5em; max-height: 60vh; }  /* crece con el texto (Chrome/Edge) */
+#mejPromptIA { font-family: var(--mono); font-size: 12.5px; }  /* el prompt es una plantilla con {{variables}} */
+input[type=checkbox] { accent-color: var(--granate); }
+:root[data-tema="oscuro"] input[type=checkbox] { accent-color: var(--acento); }
+
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--granate); color: #fff; border: 1px solid transparent; border-radius: var(--radio);
+  height: var(--alto-control); padding: 0 13px; cursor: pointer; font-weight: 550; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+button:where(:hover:not(:disabled)) { background: var(--granate-hover); }
+button:where(:active:not(:disabled)) { background: var(--granate-activo); }
+/* secundario: botón claro con borde, para que solo "Guardar" (y la acción principal) vaya en granate */
+button.secundario { background: var(--superficie); color: var(--texto); border-color: var(--linea-fuerte); font-weight: 500; }
+button.secundario:where(:hover:not(:disabled)) { background: var(--superficie-hover); border-color: var(--texto-3); }
+button.secundario:where(:active:not(:disabled)) { background: var(--linea); }
+button.icono { background: transparent; color: var(--texto-2); width: var(--alto-control); padding: 0; border: 0; }
+button.icono:where(:hover:not(:disabled)) { background: var(--superficie-hover); color: var(--texto); }
+button:where(:disabled) { opacity: .5; cursor: not-allowed; }
+a:has(> button) { text-decoration: none; }
+
+.fila { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+.fila label { font-size: 13px; color: var(--texto-2); padding-top: 6px; }
+.leyenda { font-size: 12.5px; color: var(--texto-2); margin: 4px 0 8px; max-width: 70ch; }
+.botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+th, td { border: 1px solid var(--linea); padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: var(--superficie-2); font-weight: 600; color: var(--texto); }
+
+/* ============================================================ 7. documento a pantalla completa (Sílabo ABET y Mejoras) */
+.panel-doc { padding: 0; overflow: hidden; }
+.panel-doc.activo { display: flex; flex-direction: column; }
+.barra-doc { flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; padding: 8px 10px;
+             border-bottom: 1px solid var(--linea); background: var(--superficie); font-size: 13px;
+             border-radius: var(--radio-g) var(--radio-g) 0 0; }
+.barra-doc > * { flex: none; }
+.barra-doc label { color: var(--texto-2); }
+.barra-doc select { max-width: 300px; }
+.barra-doc .contexto { flex: 0 1 auto; min-width: 60px; font-weight: 600; color: var(--texto); overflow: hidden;
+                       text-overflow: ellipsis; white-space: nowrap; }
+.barra-doc .espacio { flex: 1 1 0; }
+/* Resultados lleva más botones (Generar con Datos.json, Descargar todo): en ventanas angostas bajan a otra línea */
+#panel-resultados .barra-doc { flex-wrap: wrap; row-gap: 6px; justify-content: flex-end; }
+/* botón que queda "puesto" (doble columna abierta, cajón abierto) */
+button.secundario.activo { background: var(--granate-tinte); border-color: var(--granate-borde); color: var(--acento); }
+/* menú "Opciones": qué se ve al lado del Word (doble columna) */
+details.menu { position: relative; }
+details.menu > summary {
+  display: inline-flex; align-items: center; gap: 7px; height: var(--alto-control); box-sizing: border-box;
+  padding: 0 30px 0 11px; border: 1px solid var(--linea-fuerte); border-radius: var(--radio); cursor: pointer;
+  list-style: none; user-select: none; font-weight: 500; color: var(--texto);
+  background: var(--superficie) var(--chev) no-repeat right 9px center / 14px;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu > summary::marker { content: ""; }
+details.menu > summary:hover { background-color: var(--superficie-hover); border-color: var(--texto-3); }
+/* abierto, o con la columna puesta: el botón queda marcado */
+details.menu[open] > summary,
+.panel-doc:has(.lado:not([hidden])) details.menu > summary {
+  background-color: var(--granate-tinte); border-color: var(--granate-borde); color: var(--acento); }
+.menu-lista {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 250px; box-sizing: border-box;
+  display: flex; flex-direction: column; padding: 6px; background: var(--superficie);
+  border: 1px solid var(--linea); border-radius: var(--radio-g); box-shadow: var(--sombra-2);
+  animation: aparecer .14s ease-out;
+}
+.menu-titulo { margin: 4px 8px 6px; font-size: 12px; font-weight: 600; color: var(--texto-3); }
+button.menu-item {
+  justify-content: flex-start; width: 100%; height: 34px; padding: 0 10px 0 32px; position: relative;
+  background: transparent; color: var(--texto); border: 0; border-radius: var(--radio); font-weight: 500;
+}
+button.menu-item:where(:hover:not(:disabled)) { background: var(--superficie-hover); }
+button.menu-item:focus-visible { outline-offset: -2px; }
+/* la opción puesta lleva un visto a la izquierda */
+button.menu-item::before {
+  content: ""; position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  background: var(--acento); opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="ucsm"]:checked) .menu-item[data-lado="ucsm"],
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="ejemplo"]:checked) .menu-item[data-lado="ejemplo"],
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="subido"]:checked) .menu-item[data-lado="subido"] {
+  color: var(--acento); font-weight: 650; }
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="ucsm"]:checked) .menu-item[data-lado="ucsm"]::before,
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="ejemplo"]:checked) .menu-item[data-lado="ejemplo"]::before,
+.panel-doc:has(.lado:not([hidden])):has(select[id$="Lado"] option[value="subido"]:checked) .menu-item[data-lado="subido"]::before {
+  opacity: 1; }
+/* Resultados del estudiante: cuál documento se edita (Excel 3 / Word 3.1) */
+.segmentado { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--superficie-2, rgba(0,0,0,.05));
+              border: 1px solid var(--linea); }
+.segmentado button { background: transparent; color: var(--texto-2); border: 0; height: 24px; padding: 0 11px;
+                     border-radius: 6px; font-weight: 500; font-size: 12.5px; }
+.segmentado button:where(:hover:not(.activo)) { background: var(--superficie-hover); color: var(--texto); }
+.segmentado button.activo { background: var(--superficie); color: var(--acento); font-weight: 650;
+                            box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.estado.calculando { color: var(--texto-3); }
+/* "Opciones" partido: el botón abre / cierra la segunda columna (con lo último elegido) y la flecha
+   muestra qué se puede ver ahí. El menú se abre debajo de todo el botón. */
+.dividido { position: relative; display: inline-flex; }
+.dividido details.menu { position: static; }
+.dividido > button.dividido-principal {
+  gap: 7px; padding: 0 11px; background: var(--superficie); color: var(--texto); font-weight: 500;
+  border: 1px solid var(--linea-fuerte); border-radius: var(--radio) 0 0 var(--radio); }
+.dividido > button.dividido-principal:where(:hover) { background: var(--superficie-hover); border-color: var(--texto-3); }
+.dividido details.menu > summary {
+  width: 28px; padding: 0; margin-left: -1px; border-radius: 0 var(--radio) var(--radio) 0;
+  background-position: center; }
+.dividido > button.dividido-principal:hover, .dividido details.menu > summary:hover { position: relative; z-index: 1; }
+/* con la columna puesta, las dos partes quedan marcadas; con el menú abierto, solo la flecha */
+.panel-doc:has(.lado:not([hidden])) .dividido > button.dividido-principal {
+  background-color: var(--granate-tinte); border-color: var(--granate-borde); color: var(--acento); }
+.dividido details.menu > summary:focus-visible, .dividido > button.dividido-principal:focus-visible { z-index: 2; }
+/* "Quitar la columna" solo tiene sentido con la columna puesta */
+button.menu-quitar { display: none; color: var(--texto-2); margin-top: 4px; }
+.panel-doc:has(.lado:not([hidden])) button.menu-quitar { display: inline-flex; }
+.panel-doc:has(.lado:not([hidden])) button.menu-quitar::after {
+  content: ""; position: absolute; left: 6px; right: 6px; top: -3px; border-top: 1px solid var(--linea); }
+
+/* sin curso elegido la barra no ofrece nada: solo se ve el aviso "Elige arriba…" */
+.panel-doc:has(.selector-doc:disabled) .barra-doc { display: none; }
+
+
+.estado { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ok); margin-right: 2px; }
+.estado:empty { display: none; }
+.barra-doc .estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.estado.sucio { color: var(--sucio); font-weight: 600; }
+
+
+.cuerpo-doc { flex: 1; min-height: 0; display: flex; }
+/* doble columna: documento de ayuda (izquierda) | divisor arrastrable | Word editable */
+.lado { flex: 0 0 45%; min-width: 200px; position: relative; background: var(--lado); }
+.lado[hidden], .divisor[hidden] { display: none; }
+.lado iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.lado .visor-vacio { color: #eceef0; }
+.divisor { flex: none; width: 8px; cursor: col-resize; background: var(--superficie-2);
+           border-left: 1px solid var(--linea); border-right: 1px solid var(--linea); position: relative; }
+.divisor::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 28px; margin: -14px 0 0 -1px;
+                  border-radius: 2px; background: var(--linea-fuerte); }
+.divisor:hover, .arrastrando .divisor { background: var(--granate); border-color: var(--granate); }
+.divisor:hover::after, .arrastrando .divisor::after { background: rgba(255, 255, 255, .7); }
+.arrastrando iframe { pointer-events: none; }
+.arrastrando { cursor: col-resize; user-select: none; }
+.hoja-visor { flex: 1; min-width: 0; position: relative; background: var(--mesa); }
+.hoja-visor iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--mesa); }
+.visor-vacio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+               color: var(--texto-2); font-size: 14px; line-height: 1.55; padding: 24px; text-wrap: balance; }
+.visor-vacio:empty { display: none; }
+/* sin curso: el aviso apunta a la barra de arriba, donde se elige */
+.panel-doc:has(.selector-doc:disabled) .hoja-visor .visor-vacio { flex-direction: column; gap: 10px; font-size: 15px; }
+.panel-doc:has(.selector-doc:disabled) .hoja-visor .visor-vacio::before {
+  content: ""; width: 26px; height: 26px; background: var(--texto-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5'/%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5'/%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ============================================================ 8. cajón "IA y propuestas" (Mejoras) */
+.cajon { flex: none; width: 380px; max-width: 45vw; border-left: 1px solid var(--linea); background: var(--superficie-2);
+         overflow-y: auto; padding: 10px 16px 22px; font-size: 13px; box-sizing: border-box; }
+.cajon[hidden] { display: none; }
+/* cajón del prompt: el texto ocupa todo el alto disponible */
+.cajon-prompt:not([hidden]) { display: flex; flex-direction: column; gap: 4px; width: 420px; }
+.cajon-prompt .cajon-cab { gap: 8px; justify-content: flex-start; }
+.cajon-prompt .cajon-cab .icono { margin-left: auto; }
+.cajon-prompt .cajon-cab .estado { font-size: 12px; }
+.cajon-prompt .leyenda { margin: 0 0 6px; }
+.cajon-prompt #mejPromptIA { flex: 1; min-height: 240px; max-height: none; resize: none; field-sizing: fixed; }
+.cajon-cab { display: flex; justify-content: space-between; align-items: center; margin: 0 -6px 4px 0; font-size: 14px; }
+.cajon h2 { margin: 20px 0 8px; font-size: 13px; font-weight: 650; color: var(--texto);
+            padding-bottom: 6px; border-bottom: 1px solid var(--linea); }
+.cajon .fila { grid-template-columns: 110px 1fr; }
+.cajon input[type=text], .cajon input[type=number], .cajon select { width: 100%; box-sizing: border-box; }
+.cajon details.prompt { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.cajon details.prompt summary { cursor: pointer; color: var(--texto-2); padding: 2px 0; }
+.cajon details.prompt summary:hover { color: var(--texto); }
+.cajon details.prompt[open] summary { margin-bottom: 8px; }
+#mejEstadoIA:empty { display: none; }
+.detalle-mej { border: 1px solid var(--ia-linea); background: var(--superficie); border-radius: var(--radio-g); padding: 10px 12px 2px; }
+.detalle-mej .cab { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin: -2px -6px 8px 0; }
+.detalle-mej .cab small { font-weight: 400; color: var(--texto-3); }
+.campo-ia { background-color: var(--ia-fondo); border-color: var(--ia-linea); }
+.chips.campo-ia { border: 1px solid var(--ia-linea); border-radius: var(--radio); padding: 6px 9px; }
+.chips label { display: inline-flex; align-items: center; gap: 5px; margin: 2px 10px 2px 0; font-size: 12.5px; cursor: pointer; }
+/* Mejoras: una tarjeta editable por propuesta */
+.mej-card { border: 1px solid var(--linea); border-radius: var(--radio-g); padding: 10px 12px; margin-bottom: 12px;
+            background: var(--superficie); }
+.mej-card.sucia { border-color: var(--ia-linea); }
+.mej-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; }
+.mej-estado { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ok); }
+.mej-estado::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mej-card.sucia .mej-estado { color: var(--sucio); }
+.mej-botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.mej-card .botones { gap: 4px; }
+.mej-card .botones button { height: 26px; padding: 0 9px; font-size: 12.5px; background: transparent; border-color: transparent;
+                            color: var(--texto-2); }
+.mej-card .botones button:where(:hover:not(:disabled)) { background: var(--superficie-hover); color: var(--texto); }
+.mej-card .botones .p-del { margin-left: auto; }
+
+/* ============================================================ 9. Sílabo UCSM y pestañas de referencia */
+.panel-ucsm .contexto-panel { font-size: 13px; font-weight: 600; color: var(--texto); margin: 0 0 10px; }
+.panel-ucsm .contexto-panel:empty { display: none; }
+
+/* zona de subida: todo el recuadro abre el selector y acepta el PDF arrastrado (el input la cubre, invisible) */
+.zona-subida { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+               border: 1.5px dashed var(--linea-fuerte); border-radius: var(--radio-g); background: var(--superficie-2);
+               transition: border-color .15s ease, background-color .15s ease; }
+.zona-subida:hover, .zona-subida.soltando { border-color: var(--acento); background: var(--granate-tinte); }
+.zona-subida:has(input:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
+.zona-subida input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1; }
+.zona-subida .ico.grande { width: 30px; height: 30px; stroke-width: 1.5; color: var(--acento); }
+.zona-texto { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.zona-titulo { font-size: 14.5px; font-weight: 650; color: var(--texto); cursor: pointer; }
+.zona-ayuda { font-size: 13px; color: var(--texto-2); }
+.zona-archivo { font-size: 13px; font-weight: 600; color: var(--acento); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zona-archivo:empty { display: none; }
+.zona-subida.con-archivo .zona-ayuda { display: none; }
+/* "Subir y extraer" aparece cuando ya hay un PDF elegido, por encima de la zona clicable */
+.zona-boton { position: relative; z-index: 2; display: none; }
+.zona-subida.con-archivo .zona-boton { display: inline-flex; }
+.zona-subida.con-archivo { border-style: solid; border-color: var(--granate-borde); }
+
+.visor-pdf { width: 100%; height: 65vh; border: 1px solid var(--linea); border-radius: var(--radio-g); margin-top: 14px;
+             background: var(--mesa); display: block; box-sizing: border-box; }
+.nota-vacia { color: var(--texto-3); font-size: 13px; margin-top: 14px; }
+
+/* pestañas de referencia (Currículum, Resultados, Prueba, Fin de curso, Instructivo) */
+.ref-barra { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; align-items: center; }
+.ref-barra select { min-width: 320px; max-width: 100%; }
+.ref-nota { font-size: 12.5px; color: var(--texto-3); margin-left: 4px; }
+.ref-frame { width: 100%; height: calc(100vh - 196px); border: 1px solid var(--linea); border-radius: var(--radio-g);
+             background: var(--mesa); display: block; box-sizing: border-box; }
+.ref-vacio { color: var(--texto-3); font-size: 13px; }
+
+/* Datos extraídos del sílabo UCSM: a la vista solo qué revisar; el detalle completo va plegado */
+#ucsm-extraido { margin-top: 22px; font-size: 13.5px; }
+#ucsm-extraido:empty { display: none; }
+:is(#ucsm-extraido, #cv-extraido) .ux-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+                         margin-bottom: 10px; }
+:is(#ucsm-extraido, #cv-extraido) .ux-cab h3 { margin: 0; font-size: 15px; font-weight: 650; color: var(--texto); text-wrap: balance; }
+:is(#ucsm-extraido, #cv-extraido) .ux-fecha { color: var(--texto-3); font-size: 12px; }
+:is(#ucsm-extraido, #cv-extraido) summary { cursor: pointer; font-weight: 600; }
+:is(#ucsm-extraido, #cv-extraido) summary .ux-n { color: var(--texto-3); font-weight: 400; margin-left: 4px; }
+:is(#ucsm-extraido, #cv-extraido) ul, :is(#ucsm-extraido, #cv-extraido) ol { margin: 6px 0 2px; padding-left: 20px; }
+:is(#ucsm-extraido, #cv-extraido) li { margin: 2px 0; }
+:is(#ucsm-extraido, #cv-extraido) table { border-collapse: collapse; width: 100%; font-size: 13px; }
+:is(#ucsm-extraido, #cv-extraido) th, :is(#ucsm-extraido, #cv-extraido) td { border: 1px solid var(--linea); padding: 5px 8px; text-align: left; vertical-align: top; }
+:is(#ucsm-extraido, #cv-extraido) th { background: var(--superficie-2); }
+:is(#ucsm-extraido, #cv-extraido) .ux-aviso, :is(#ucsm-extraido, #cv-extraido) .ux-ok { padding: 10px 14px; border-radius: var(--radio-g); margin: 8px 0; border: 1px solid; }
+:is(#ucsm-extraido, #cv-extraido) .ux-aviso { background: var(--aviso-fondo); border-color: var(--aviso-linea); color: var(--aviso); }
+:is(#ucsm-extraido, #cv-extraido) .ux-ok { background: var(--ok-fondo); border-color: var(--ok-linea); color: var(--ok); }
+:is(#ucsm-extraido, #cv-extraido) .ux-ok .ux-n { color: inherit; opacity: .8; }
+/* "Ver todo lo extraído": una lista plana de secciones, sin tarjetas dentro de tarjetas */
+:is(#ucsm-extraido, #cv-extraido) .ux-todo { margin-top: 8px; }
+:is(#ucsm-extraido, #cv-extraido) .ux-todo > summary { padding: 8px 0; color: var(--acento); }
+:is(#ucsm-extraido, #cv-extraido) .ux-todo-cuerpo { border-top: 1px solid var(--linea); }
+:is(#ucsm-extraido, #cv-extraido) .ux-todo-cuerpo details { border-bottom: 1px solid var(--linea); }
+:is(#ucsm-extraido, #cv-extraido) .ux-todo-cuerpo summary { padding: 9px 4px; font-weight: 500; }
+:is(#ucsm-extraido, #cv-extraido) .ux-todo-cuerpo summary:hover { background: var(--superficie-hover); }
+:is(#ucsm-extraido, #cv-extraido) .ux-cuerpo { padding: 2px 4px 12px 20px; }
+:is(#ucsm-extraido, #cv-extraido) .ux-vacio { color: var(--texto-3); font-style: italic; }
+
+/* Datos extraídos del CV subido (pestaña Currículum): una franja plegable entre la barra y el Word */
+#cv-extraido { flex: none; max-height: 42vh; overflow: auto; padding: 0 14px; font-size: 13.5px;
+               border-bottom: 1px solid var(--linea); background: var(--superficie); }
+#cv-extraido:empty { display: none; }
+#cv-extraido > details > summary { padding: 8px 0; color: var(--texto); }
+#cv-extraido > details > summary .ux-fecha { font-weight: 400; margin-left: 6px; }
+#cv-extraido > details[open] { padding-bottom: 8px; }
+#cv-extraido .ux-cuenta { margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
+                          background: var(--aviso-fondo); color: var(--aviso); border: 1px solid var(--aviso-linea); }
+#cv-extraido .ux-destino { color: var(--texto-3); font-weight: 400; margin-left: 6px; }
+.panel-doc:has(.selector-doc:disabled) #cv-extraido { display: none; }
+
+/* ============================================================ 10. mensajes */
+#msgGlobal { position: fixed; top: 58px; right: 16px; z-index: 50; max-width: min(480px, calc(100vw - 32px)); }
+#msgGlobal .msg { box-shadow: var(--sombra-2); margin: 0; animation: aparecer .18s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.msg { display: flex; gap: 9px; align-items: flex-start; padding: 9px 13px; border-radius: var(--radio-g); margin: 10px 0;
+       font-size: 13px; line-height: 1.45; border: 1px solid var(--linea); background: var(--superficie-2); color: var(--texto); }
+.msg::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: currentColor; opacity: .9; }
+.msg:not(.ok):not(.error):not(.info)::before { background: var(--texto-3); }
+.msg.ok { background: var(--ok-fondo); border-color: var(--ok-linea); color: var(--ok); }
+.msg.error { background: var(--error-fondo); border-color: var(--error-linea); color: var(--error); }
+.msg.info { background: var(--aviso-fondo); border-color: var(--aviso-linea); color: var(--aviso); }  /* p.ej. "ya está en la base de datos" */
+:root[data-tema="oscuro"] #msgGlobal .msg { background-color: var(--superficie-2); }
+:root[data-tema="oscuro"] #msgGlobal .msg.ok { background-image: linear-gradient(var(--ok-fondo), var(--ok-fondo)); }
+:root[data-tema="oscuro"] #msgGlobal .msg.error { background-image: linear-gradient(var(--error-fondo), var(--error-fondo)); }
+:root[data-tema="oscuro"] #msgGlobal .msg.info { background-image: linear-gradient(var(--aviso-fondo), var(--aviso-fondo)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ============================================================ 12. AcreBot (chat) */
+.bot-boton { position: fixed; right: 18px; bottom: 18px; z-index: 60; height: 42px; padding: 0 16px 0 13px;
+             border-radius: 21px; box-shadow: var(--sombra-2); font-size: 14px; }
+.bot { position: fixed; right: 18px; bottom: 70px; z-index: 60; width: min(430px, calc(100vw - 36px));
+       height: min(640px, calc(100vh - 100px)); display: flex; flex-direction: column; overflow: hidden;
+       background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-g); box-shadow: var(--sombra-2); }
+.bot[hidden] { display: none; }
+.bot-cabeza { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; background: var(--granate); color: #fff; }
+.bot-cabeza span { font-size: 12px; opacity: .85; }
+.bot-cabeza .icono { margin-left: auto; color: rgba(255, 255, 255, .88); }
+.bot-cabeza .icono:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.bot-mensajes { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--fondo); }
+.bot-msg { flex: none; align-self: flex-start; max-width: 92%; max-height: 380px; overflow: auto; padding: 8px 11px; border-radius: 10px;
+           white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.42;
+           background: var(--superficie); border: 1px solid var(--linea); color: var(--texto); }
+.bot-msg.de-yo { align-self: flex-end; background: var(--granate); border-color: transparent; color: #fff; }
+.bot-msg.error { background: var(--error-fondo); border-color: var(--error-linea); color: var(--error); }
+.bot-msg.trabajando { color: var(--texto-3); font-style: italic; }
+.bot-msg small { display: block; margin-top: 6px; font-size: 11px; font-style: normal; color: var(--texto-3); }
+.bot-opciones { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; padding: 8px 12px;
+                border-top: 1px solid var(--linea); background: var(--superficie); }
+.bot-opciones:empty { display: none; }
+.bot-opciones button { height: auto; min-height: 28px; padding: 4px 11px; border-radius: 14px; white-space: normal; text-align: left;
+                       background: var(--granate-tinte); border-color: var(--granate-borde); color: var(--acento); font-weight: 500; font-size: 12.5px; }
+.bot-opciones button:where(:hover:not(:disabled)) { background: var(--granate-tinte); border-color: var(--acento); }
+.bot-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--linea); background: var(--superficie); }
+.bot-form input { flex: 1; min-width: 0; }
+
+/* ============================================================ 11. responsive */
+@media (max-width: 900px) {
+  /* fila 1: título y tema · fila 2: año y semestre · fila 3: curso y recargar */
+  header { flex-wrap: wrap; row-gap: 8px; padding: 8px 12px; }
+  header h1 { order: -2; flex: 1 1 calc(100% - 60px); margin-right: 0; }
+  #btnTema { order: -1; }
+  header .empuje { display: none; }
+  header label[for=selSeccion] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  header select#selSeccion { flex: 1 1 220px; width: auto; }
+  .grupo-docente:not([hidden]) { flex: 1 1 100%; margin-left: 0; }
+  header select#selDocente { flex: 1; width: auto; }
+  main { padding: 8px 8px 10px; }
+  .tabs { padding: 0 4px; }
+  .panel { padding: 16px; }
+  .panel-doc { padding: 0; }
+  .barra-doc { flex-wrap: wrap; }
+  .barra-doc select { max-width: 100%; }
+  .cajon { position: absolute; right: 0; top: 0; bottom: 0; z-index: 10; box-shadow: var(--sombra-2); max-width: 92vw; }
+  .cuerpo-doc { position: relative; }
+  .fila { grid-template-columns: 1fr; gap: 4px; }
+  .fila label { padding-top: 0; }
+  .ref-barra select { min-width: 0; flex: 1 1 200px; }
+  .zona-subida { flex-wrap: wrap; }
+  .zona-boton { width: 100%; }
+}
